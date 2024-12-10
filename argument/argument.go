@@ -20,7 +20,7 @@ func Wordargument() string {
 	if len(os.Args) >= 1 {
 		fmt.Println("File Defauls")
 		fmt.Println("The name of a railway station in Wales")
-		return "./media/word/Defaults.txt"
+		return "./media/word/words.txt"
 	}
 
 	//I Check if there are 1 ( main.go and counted as an argument ) arguments and the argument doesn't start with --letterFile
