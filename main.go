@@ -21,32 +21,31 @@ func main() {
 		//Attempts:         10,
 		HangmanPositions: jose.Jose(),
 	}
-
 	//Asscidisplay.ASSCI_display(string(HangMan.ToFind))
-
 	i := 0
-
 	for i < len(HangMan.ToFind) {
 		HangMan.Word = append(HangMan.Word, '_') // Ajout du caractère '_' comme rune
 		i++
 	}
-
 	n := len(HangMan.ToFind)/2 - 1
 	HangMan.Word[n] = HangMan.ToFind[n]
-
 	fmt.Printf("%c\n", HangMan.Word)
 	// Utilisation de '=' pour réaffecter à HangMan
-
 	NumberpositionHangman := 0
 	LetterVerify := 0
+	check := 0
 	for {
-		if HangMan.ToFind[LetterVerify] == HangMan.Word[LetterVerify] {
-			if LetterVerify == len(HangMan.ToFind)-1 {
-				fmt.Println("nice")
-				break
+		for check < len(HangMan.ToFind) {
+			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
+				if LetterVerify == len(HangMan.ToFind)-1 {
+					fmt.Println("Congratulations, you have won!")
+					return
+				}
+				LetterVerify++
 			}
-			LetterVerify++
+			check++
 		}
+		check = 0
 		if NumberpositionHangman == 10 {
 			fmt.Println("Game Over")
 			fmt.Printf("%c\n", HangMan.ToFind)
