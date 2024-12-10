@@ -1,9 +1,9 @@
 package main
 
 import (
-	Imput "Hangman-classic/Utils"
-	"Hangman-classic/jose"
-	"Hangman-classic/word_selector"
+	Imput "Hangman_Web/Utils"
+	"Hangman_Web/jose"
+	"Hangman_Web/word_selector"
 	"fmt"
 )
 
@@ -39,14 +39,19 @@ func main() {
 
 	NumberpositionHangman := 0
 	LetterVerify := 0
+	check := 0
 	for {
-		if HangMan.ToFind[LetterVerify] == HangMan.Word[LetterVerify] {
-			if LetterVerify == len(HangMan.ToFind)-1 {
-				fmt.Println("nice")
-				break
+		for check < len(HangMan.ToFind) {
+			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
+				if LetterVerify == len(HangMan.ToFind)-1 {
+					fmt.Println("nice")
+					break
+				}
+				LetterVerify++
 			}
-			LetterVerify++
+			check++
 		}
+		check = 0
 		if NumberpositionHangman == 10 {
 			fmt.Println("Game Over")
 			fmt.Printf("%c\n", HangMan.ToFind)
