@@ -1,7 +1,7 @@
 package word_selector
 
 import (
-	"Hangman-classic/argument"
+	"Hangman_Web/argument"
 	"bufio"
 	"fmt"
 	"log"

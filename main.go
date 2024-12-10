@@ -1,9 +1,9 @@
 package main
 
 import (
-	Imput "Hangman-classic/Utils"
-	"Hangman-classic/jose"
-	"Hangman-classic/word_selector"
+	Imput "Hangman_Web/Utils"
+	"Hangman_Web/jose"
+	"Hangman_Web/word_selector"
 	"fmt"
 )
 
