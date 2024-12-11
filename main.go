@@ -16,6 +16,7 @@ type HangManData struct {
 
 func main() {
 	//fmt.Print(Asscidisplay.ASSCI_cutting())
+
 	HangMan := HangManData{
 		ToFind: []rune(word_selector.WordSelector()),
 		//Attempts:         10,
@@ -45,7 +46,7 @@ func main() {
 			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
 				if LetterVerify == len(HangMan.ToFind)-1 {
 					fmt.Println("nice")
-					break
+					return
 				}
 				LetterVerify++
 			}

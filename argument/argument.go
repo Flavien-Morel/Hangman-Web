@@ -1,6 +1,7 @@
 package argument
 
 import (
+	utils "Hangman_Web/Utils"
 	"fmt"
 	"os"
 )
@@ -12,15 +13,14 @@ func Wordargument() string {
 
 	//Retrieves all file names from Word directory
 	fichiers, err := os.ReadDir("./media/word")
-	if err != nil {
-		return ""
-	}
+	name_error := "error directory Word*"
+	utils.Error(err, name_error)
 
 	//But a default dictionary if none has been given
 	if len(os.Args) >= 1 {
 		fmt.Println("File Defauls")
 		fmt.Println("The name of a railway station in Wales")
-		return "./media/word/Defaults.txt"
+		return "./media/word/words.txt"
 	}
 
 	//I Check if there are 1 ( main.go and counted as an argument ) arguments and the argument doesn't start with --letterFile
@@ -47,9 +47,8 @@ func Letterargument() string {
 
 	//Retrieves all file names from the ASSCiletter directory
 	fichiers, err := os.ReadDir("./media/ASSCiletter")
-	if err != nil {
-		return ""
-	}
+	name_error := "error directory ASSCiletter"
+	utils.Error(err, name_error)
 
 	//I Check if there are 3 ( main.go and counted as an argument ) arguments I check that there are 3 arguments and I look for the --letterFile argument to take the argument written in front of the file name to look for in ASSCiletter
 	if len(os.Args) == 4 {
