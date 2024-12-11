@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #8400ff;
+        }
+        #word {
+            font-size: 50px;
+            letter-spacing: 10px;
+        }
+        .letter {
+            display: inline-block;
+            width: 10px;
+            border-bottom: 2px solid rgb(0, 60, 255);
+            margin: 5px;
+        }
+        #letters {
+            margin-top: 40px;
+        }
+        .letter-btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .letter-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jeu du Pendu</h1>
+    <div id="word"></div>
+    <div id="letters"></div>
+    <div id="status"></div>
+    <button id="restart" style="display: none;">Recommencer</button>
+
+    <script src="hangman.js"></script>
+</body>
+</html>

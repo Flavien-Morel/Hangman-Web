@@ -1,0 +1,134 @@
+/* Styles de base */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: #ffffff;
+}
+
+/* Titre principal */
+h1 {
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+}
+
+/* Conteneur du mot */
+#word {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-size: 2rem;
+}
+
+.letter {
+    display: inline-block;
+    width: 30px;
+    border-bottom: 3px solid #ffffff;
+    text-align: center;
+    font-size: 1.8rem;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* Conteneur des lettres */
+#letters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.letter-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #ffffff;
+    color: #4e54c8;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.letter-btn:hover {
+    background-color: #4e54c8;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.letter-btn:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* Section des messages de statut */
+#status {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#status.success {
+    background-color: #28a745; /* Vert pour succès */
+    color: #ffffff;
+}
+
+#status.failure {
+    background-color: #dc3545; /* Rouge pour échec */
+    color: #ffffff;
+}
+
+/* Bouton Recommencer */
+#restart {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #4e54c8;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    display: none;
+}
+
+#restart:hover {
+    background-color: #4e54c8;
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    #letters {
+        gap: 5px;
+    }
+
+    .letter-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
