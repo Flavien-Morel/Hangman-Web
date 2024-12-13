@@ -1,16 +1,15 @@
 package Asscidisplay
 
 import (
+	utils "Hangman_Web/Utils"
 	"bufio"
-	"log"
 	"os"
 )
 
 func loadASCIIArt() map[rune][]string {
 	file, err := os.Open("librairie/ASSCiletter/standard.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
+	name_error := "error file ASCII"
+	utils.Error(err, name_error)
 	defer file.Close()
 
 	asciiArt := make(map[rune][]string)

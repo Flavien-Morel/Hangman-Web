@@ -14,39 +14,56 @@ type HangManData struct {
 	HangmanPositions [10]string // It can be the array where the positions parsed in "hangman.txt" are stored
 }
 
-func main() {
-	//fmt.Print(Asscidisplay.ASSCI_cutting())
+func _initStructure_() HangManData {
 	HangMan := HangManData{
 		ToFind: []rune(word_selector.WordSelector()),
 		//Attempts:         10,
 		HangmanPositions: jose.Jose(),
 	}
 
-	//Asscidisplay.ASSCI_display(string(HangMan.ToFind))
+	return HangMan
+}
 
-	i := 0
+func _initGame_(HangMan HangManData) HangManData {
 
-	for i < len(HangMan.ToFind) {
-		HangMan.Word = append(HangMan.Word, '_') // Ajout du caractère '_' comme rune
-		i++
+	//converting sentences to _
+	lw := 0
+	for lw < len(HangMan.ToFind) {
+		HangMan.Word = append(HangMan.Word, '_')
+		lw++
 	}
 
+	//revelation letter word
 	n := len(HangMan.ToFind)/2 - 1
 	HangMan.Word[n] = HangMan.ToFind[n]
 
 	fmt.Printf("%c\n", HangMan.Word)
-	// Utilisation de '=' pour réaffecter à HangMan
 
+	return HangMan
+}
+
+func main() {
+
+	HangMan := _initStructure_()
+
+	HangMan = _initGame_(HangMan)
+
+	//start game
 	NumberpositionHangman := 0
 	LetterVerify := 0
+	check := 0
 	for {
-		if HangMan.ToFind[LetterVerify] == HangMan.Word[LetterVerify] {
-			if LetterVerify == len(HangMan.ToFind)-1 {
-				fmt.Println("nice")
-				break
+		for check < len(HangMan.ToFind) {
+			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
+				if LetterVerify == len(HangMan.ToFind)-1 {
+					fmt.Println("nice")
+					return
+				}
+				LetterVerify++
 			}
-			LetterVerify++
+			check++
 		}
+		check = 0
 		if NumberpositionHangman == 10 {
 			fmt.Println("Game Over")
 			fmt.Printf("%c\n", HangMan.ToFind)

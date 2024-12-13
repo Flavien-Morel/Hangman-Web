@@ -1,8 +1,9 @@
 package jose
 
 import (
+	utils "Hangman_Web/Utils"
 	"bufio"
-	"log"
+	"fmt"
 	"os"
 )
 
@@ -12,9 +13,8 @@ func Jose() [10]string {
 
 	//Retrieves information from the Hangman file
 	file, err := os.Open("media/hangman.txt")
-	if err != nil {
-		log.Fatal(err)
-	}
+	name_error := "error directory/file hangman"
+	utils.Error(err, name_error)
 	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
@@ -37,8 +37,14 @@ func Jose() [10]string {
 		}
 	}
 
-	if err := scanner.Err(); err != nil {
-		log.Fatal(err)
+	err = scanner.Err()
+	name_error = "error Scanne hangman"
+	utils.Error(err, name_error)
+
+	if len(jose[8]) <= 7 {
+		name_error = ""
+		err = fmt.Errorf("error Read hangman")
+		utils.Error(err, name_error)
 	}
 
 	return jose
