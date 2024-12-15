@@ -42,19 +42,16 @@ func _initGame_(HangMan HangManData) HangManData {
 	return HangMan
 }
 
+var HangMan = _initGame_(_initStructure_())
+
+var NumberpositionHangman int
+
 func main() {
-
-	HangMan := _initStructure_()
-
-	HangMan = _initGame_(HangMan)
-
 	//start game
-	NumberpositionHangman := 0
-	LetterVerify := 0
-	check := 0
 	for {
 		//fmt.Printf("%c\n", HangMan.Word)
 		found, LetterInput := Imput.Imput(HangMan.ToFind) // Utilisation de _ car 'location' n'est pas utilisé
+
 		if found == "false" {
 			fmt.Println(HangMan.HangmanPositions[NumberpositionHangman])
 			NumberpositionHangman++
@@ -69,6 +66,10 @@ func main() {
 			}
 			fmt.Printf("%c\n", HangMan.Word)
 		}
+
+		var LetterVerify int
+		var check int
+
 		for check < len(HangMan.ToFind) {
 			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
 				if LetterVerify == len(HangMan.ToFind)-1 {
@@ -79,7 +80,6 @@ func main() {
 			}
 			check++
 		}
-		check = 0
 		if NumberpositionHangman == 10 {
 			fmt.Println("Game Over")
 			fmt.Printf("%c\n", HangMan.ToFind)
