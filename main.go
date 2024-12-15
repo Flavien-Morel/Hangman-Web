@@ -53,22 +53,6 @@ func main() {
 	LetterVerify := 0
 	check := 0
 	for {
-		for check < len(HangMan.ToFind) {
-			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
-				if LetterVerify == len(HangMan.ToFind)-1 {
-					fmt.Println("nice")
-					return
-				}
-				LetterVerify++
-			}
-			check++
-		}
-		check = 0
-		if NumberpositionHangman == 10 {
-			fmt.Println("Game Over")
-			fmt.Printf("%c\n", HangMan.ToFind)
-			break
-		}
 		//fmt.Printf("%c\n", HangMan.Word)
 		found, LetterInput := Imput.Imput(HangMan.ToFind) // Utilisation de _ car 'location' n'est pas utilisé
 		if found == "false" {
@@ -84,6 +68,22 @@ func main() {
 				i++
 			}
 			fmt.Printf("%c\n", HangMan.Word)
+		}
+		for check < len(HangMan.ToFind) {
+			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
+				if LetterVerify == len(HangMan.ToFind)-1 {
+					fmt.Println("nice")
+					return
+				}
+				LetterVerify++
+			}
+			check++
+		}
+		check = 0
+		if NumberpositionHangman == 10 {
+			fmt.Println("Game Over")
+			fmt.Printf("%c\n", HangMan.ToFind)
+			break
 		}
 	}
 }
