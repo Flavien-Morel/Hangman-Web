@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <style>
+    body {
+      background-color: #a855f7;
+    }
+  </style>
+  
+  <body>
+    {{if .Result}}
+    <div class="container">
+      <div id="options-container"></div>
+      <div id="letter-container" class="letter-container hide"></div>
+      <div id="user-input-section">{{.Result}}</div>
+      <p>Nombre de t'entavive : 10/{{.Tentative}}</p>
+      <canvas id="canvas" width="150" height="150"></canvas>
+      <form action="/" method="GET">
+        <label for="letter">Lettre :</label>
+        <br>
+        <input type="text" id="letter" name="letter" value="{{.Letter}}" required>
+        <br>
+        <button type="submit">Envoyer</button>
+        <p>{{.Phrasetext}}</p>
+    </form>
+      <div id="new-game-container" class="new-game-popup hide">
+        <div id="result-text"></div>
+        <button id="new-game-button">Nouvelle Partie</button>
+      </div>
+    </div>
+    {{end}}
+  </body>
+</html>
