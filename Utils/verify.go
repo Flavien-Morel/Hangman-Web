@@ -20,3 +20,7 @@ func Verify(letter string, ToFind []rune) string {
 	}
 	return found
 }
+
+//func listletterimput () {
+//
+//}

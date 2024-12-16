@@ -88,7 +88,7 @@ func game(letter string, result *string, tentative *string, phrasetext *string) 
 }
 
 // Charger le template HTML
-var tmpl = template.Must(template.ParseFiles("formulaire.html"))
+var tmpl = template.Must(template.ParseFiles("index.html"))
 
 // Structure pour passer les données au template
 type PageData struct {
@@ -127,6 +127,9 @@ func handler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	fs := http.FileServer(http.Dir("css"))
+	http.Handle("/css/", http.StripPrefix("/css/", fs))
+
 	http.HandleFunc("/", handler)
 	http.ListenAndServe(":8080", nil)
 }
