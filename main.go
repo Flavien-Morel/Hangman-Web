@@ -4,7 +4,6 @@ import (
 	Imput "Hangman_Web/Utils"
 	"Hangman_Web/jose"
 	"Hangman_Web/word_selector"
-	"fmt"
 	"html/template"
 	"net/http"
 )
@@ -39,8 +38,6 @@ func _initGame_(HangMan HangManData) HangManData {
 	n := len(HangMan.ToFind)/2 - 1
 	HangMan.Word[n] = HangMan.ToFind[n]
 
-	fmt.Printf("%c\n", HangMan.Word)
-
 	return HangMan
 }
 
@@ -48,7 +45,7 @@ var HangMan = _initGame_(_initStructure_())
 
 var NumberpositionHangman = '0'
 
-func game(letter string, result *string, tentative *string) {
+func game(letter string, result *string, tentative *string, phrasetext *string) {
 	//start game
 	*result = string(HangMan.Word)
 	found := Imput.Imput(HangMan.ToFind, letter) // Utilisation de _ car 'location' n'est pas utilisé
@@ -66,6 +63,10 @@ func game(letter string, result *string, tentative *string) {
 			i++
 		}
 		*result = string(HangMan.Word)
+	}
+
+	if found == "Pleas retry with one letter" {
+		*phrasetext = found
 	}
 
 	var LetterVerify int
@@ -91,9 +92,10 @@ var tmpl = template.Must(template.ParseFiles("formulaire.html"))
 
 // Structure pour passer les données au template
 type PageData struct {
-	Letter    string
-	Tentative string
-	Result    string
+	Letter     string
+	Tentative  string
+	Phrasetext string
+	Result     string
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
@@ -104,6 +106,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 	var result string
 	var tentative string
+	var phrasetext string
 
 	letter := ""
 	// Récupérer les valeurs du formulaire
@@ -112,9 +115,10 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	// Si les champs sont remplis, convertir et calculer
 	if letter != "" {
 
-		game(letter, &result, &tentative)
+		game(letter, &result, &tentative, &phrasetext)
 		data.Letter = ""
 		data.Tentative = tentative
+		data.Phrasetext = phrasetext
 		data.Result = result
 	}
 

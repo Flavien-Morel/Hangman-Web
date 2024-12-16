@@ -1,9 +1,5 @@
 package utils
 
-import (
-	"fmt"
-)
-
 func Imput(ToFind []rune, letter string) string {
 
 	if len(letter) == 1 {
@@ -11,6 +7,5 @@ func Imput(ToFind []rune, letter string) string {
 			return Verify(letter, ToFind) //return the imput in verify
 		}
 	}
-	fmt.Println("Pleas retry with one letter")
-	return ""
+	return "Pleas retry with one letter"
 }
