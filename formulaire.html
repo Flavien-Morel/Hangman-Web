@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hangman</title>
+</head>
+<body>
+    {{if .Result}}
+    <h2>Résultat :</h2>
+    <p>{{.Result}}</p>
+    <p>Nombre de t'entavive : 10/{{.Tentative}}</p>
+    {{end}}
+    <h1>Formulaire de Calcul</h1>
+    <form action="/" method="GET">
+        <label for="letter">Nom :</label>
+        <input type="text" id="letter" name="letter" value="{{.Letter}}" required>
+        <br>
+        <button type="submit">Envoyer</button>
+    </form>
+</body>
+</html>

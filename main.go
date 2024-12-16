@@ -5,6 +5,8 @@ import (
 	"Hangman_Web/jose"
 	"Hangman_Web/word_selector"
 	"fmt"
+	"html/template"
+	"net/http"
 )
 
 type HangManData struct {
@@ -44,46 +46,83 @@ func _initGame_(HangMan HangManData) HangManData {
 
 var HangMan = _initGame_(_initStructure_())
 
-var NumberpositionHangman int
+var NumberpositionHangman = '0'
+
+func game(letter string, result *string, tentative *string) {
+	//start game
+	*result = string(HangMan.Word)
+	found := Imput.Imput(HangMan.ToFind, letter) // Utilisation de _ car 'location' n'est pas utilisé
+
+	if found == "false" {
+		*tentative = string(NumberpositionHangman)
+		NumberpositionHangman++
+	}
+	if found == "true" {
+		i := 0
+		for i < len(HangMan.ToFind) {
+			if rune(letter[0]) == HangMan.ToFind[i] {
+				HangMan.Word[i] = HangMan.ToFind[i]
+			}
+			i++
+		}
+		*result = string(HangMan.Word)
+	}
+
+	var LetterVerify int
+	var check int
+
+	for check < len(HangMan.ToFind) {
+		if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
+			if LetterVerify == len(HangMan.ToFind)-1 {
+				*result = "nice"
+			}
+			LetterVerify++
+		}
+		check++
+	}
+	if NumberpositionHangman == 10 {
+		*result = "Game Over " + string(HangMan.ToFind)
+	}
+
+}
+
+// Charger le template HTML
+var tmpl = template.Must(template.ParseFiles("formulaire.html"))
+
+// Structure pour passer les données au template
+type PageData struct {
+	Letter    string
+	Tentative string
+	Result    string
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	// Initialiser les données à passer au template
+	data := PageData{
+		Result: "_ _ _ _",
+	}
+
+	var result string
+	var tentative string
+
+	letter := ""
+	// Récupérer les valeurs du formulaire
+	letter = r.URL.Query().Get("letter")
+
+	// Si les champs sont remplis, convertir et calculer
+	if letter != "" {
+
+		game(letter, &result, &tentative)
+		data.Letter = ""
+		data.Tentative = tentative
+		data.Result = result
+	}
+
+	// Afficher le formulaire avec les résultats (si présents)
+	tmpl.Execute(w, data)
+}
 
 func main() {
-	//start game
-	for {
-		//fmt.Printf("%c\n", HangMan.Word)
-		found, LetterInput := Imput.Imput(HangMan.ToFind) // Utilisation de _ car 'location' n'est pas utilisé
-
-		if found == "false" {
-			fmt.Println(HangMan.HangmanPositions[NumberpositionHangman])
-			NumberpositionHangman++
-		}
-		if found == "true" {
-			i := 0
-			for i < len(HangMan.ToFind) {
-				if rune(LetterInput[0]) == HangMan.ToFind[i] {
-					HangMan.Word[i] = HangMan.ToFind[i]
-				}
-				i++
-			}
-			fmt.Printf("%c\n", HangMan.Word)
-		}
-
-		var LetterVerify int
-		var check int
-
-		for check < len(HangMan.ToFind) {
-			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
-				if LetterVerify == len(HangMan.ToFind)-1 {
-					fmt.Println("nice")
-					return
-				}
-				LetterVerify++
-			}
-			check++
-		}
-		if NumberpositionHangman == 10 {
-			fmt.Println("Game Over")
-			fmt.Printf("%c\n", HangMan.ToFind)
-			break
-		}
-	}
+	http.HandleFunc("/", handler)
+	http.ListenAndServe(":8080", nil)
 }
