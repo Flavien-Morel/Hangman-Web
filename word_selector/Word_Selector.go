@@ -1,10 +1,10 @@
 package word_selector
 
 import (
+	utils "Hangman_Web/Utils"
 	"Hangman_Web/argument"
 	"bufio"
 	"fmt"
-	"log"
 	"math/rand"
 	"os"
 )
@@ -13,10 +13,8 @@ func WordSelector() string {
 	//Retrieves all the words in the file by checking who is not a problem
 	var librairie []string
 	file, err := os.Open(argument.Wordargument())
-	if err != nil {
-		fmt.Println("error file word!!!")
-		log.Fatal(err)
-	}
+	name_error := "error file words"
+	utils.Error(err, name_error)
 	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
@@ -26,8 +24,14 @@ func WordSelector() string {
 		librairie = append(librairie, scanner.Text())
 	}
 
-	if err := scanner.Err(); err != nil {
-		log.Fatal(err)
+	err = scanner.Err()
+	name_error = "error Scanne words"
+	utils.Error(err, name_error)
+
+	if len(librairie) <= 0 {
+		name_error = ""
+		err = fmt.Errorf("error Read words")
+		utils.Error(err, name_error)
 	}
 
 	return librairie[rand.Intn(len(librairie))]

@@ -1,23 +1,11 @@
 package utils
 
-import (
-	"fmt"
-)
+func Imput(ToFind []rune, letter string) string {
 
-func Imput(ToFind []rune) (string, string) {
-	var i string
-
-	for {
-		fmt.Println("Type one letter: ") //enter the letter
-		fmt.Scan(&i)
-
-		if len(i) == 1 {
-			if i >= "a" && i <= "z" || i >= "A" && i <= "Z" { //verif the input
-				return Verify(i, ToFind), i //return the imput in verify
-
-			}
+	if len(letter) == 1 {
+		if letter >= "a" && letter <= "z" || letter >= "A" && letter <= "Z" { //verif the input
+			return Verify(letter, ToFind) //return the imput in verify
 		}
-		fmt.Println("Pleas retry with one letter")
 	}
-
+	return "Pleas retry with one letter"
 }
