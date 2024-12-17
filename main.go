@@ -4,8 +4,10 @@ import (
 	Imput "Hangman_Web/Utils"
 	"Hangman_Web/jose"
 	"Hangman_Web/word_selector"
+	"fmt"
 	"html/template"
 	"net/http"
+	"strconv"
 )
 
 type HangManData struct {
@@ -43,16 +45,15 @@ func _initGame_(HangMan HangManData) HangManData {
 
 var HangMan = _initGame_(_initStructure_())
 
-var NumberpositionHangman = '0'
+var NumberpositionHangman = 10
 
 func game(letter string, result *string, tentative *string, phrasetext *string) {
 	//start game
 	*result = string(HangMan.Word)
 	found := Imput.Imput(HangMan.ToFind, letter) // Utilisation de _ car 'location' n'est pas utilisé
-
 	if found == "false" {
-		*tentative = string(NumberpositionHangman)
-		NumberpositionHangman++
+		NumberpositionHangman--
+		*tentative = strconv.Itoa(NumberpositionHangman)
 	}
 	if found == "true" {
 		i := 0
@@ -81,7 +82,8 @@ func game(letter string, result *string, tentative *string, phrasetext *string) 
 		}
 		check++
 	}
-	if NumberpositionHangman == 10 {
+	fmt.Println(NumberpositionHangman)
+	if NumberpositionHangman == 0 {
 		*result = "Game Over " + string(HangMan.ToFind)
 	}
 
@@ -98,14 +100,15 @@ type PageData struct {
 	Result     string
 }
 
+var tentative = "10"
+
 func handler(w http.ResponseWriter, r *http.Request) {
 	// Initialiser les données à passer au template
 	data := PageData{
-		Result: "_ _ _ _",
+		Tentative: tentative,
 	}
 
 	var result string
-	var tentative string
 	var phrasetext string
 
 	letter := ""
