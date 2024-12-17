@@ -6,7 +6,6 @@ import (
 
 func Verify(letter string, ToFind []rune) string {
 	var tableau2 rune
-	location := 0
 
 	tableau2 = rune(letter[0]) //transforme the imput in rune
 	fmt.Println("your letter", string(tableau2))
@@ -18,7 +17,10 @@ func Verify(letter string, ToFind []rune) string {
 			found = "true"
 			break
 		}
-		location++
 	}
 	return found
 }
+
+//func listletterimput () {
+//
+//}

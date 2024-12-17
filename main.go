@@ -4,68 +4,119 @@ import (
 	Imput "Hangman_Web/Utils"
 	"Hangman_Web/jose"
 	"Hangman_Web/word_selector"
-	"fmt"
+	"html/template"
+	"net/http"
 )
 
 type HangManData struct {
-	Word             []rune     // Word composed of '_', ex: H_ll_
-	ToFind           []rune     // Final word chosen by the program at the beginning. It is the word to find
-	Attempts         int        // Number of attempts left
-	HangmanPositions [10]string // It can be the array where the positions parsed in "hangman.txt" are stored
+	Word             []rune
+	ToFind           []rune
+	Attempts         int
+	HangmanPositions [10]string
 }
 
-func main() {
-	//fmt.Print(Asscidisplay.ASSCI_cutting())
-	HangMan := HangManData{
-		ToFind: []rune(word_selector.WordSelector()),
-		//Attempts:         10,
+func _initStructure_(category string) HangManData {
+	return HangManData{
+		ToFind:           []rune(word_selector.WordSelector(category)),
 		HangmanPositions: jose.Jose(),
 	}
-	//Asscidisplay.ASSCI_display(string(HangMan.ToFind))
-	i := 0
-	for i < len(HangMan.ToFind) {
-		HangMan.Word = append(HangMan.Word, '_') // Ajout du caractère '_' comme rune
-		i++
+}
+
+func _initGame_(HangMan HangManData) HangManData {
+	HangMan.Word = make([]rune, len(HangMan.ToFind))
+	for i := range HangMan.ToFind {
+		HangMan.Word[i] = '_'
 	}
 	n := len(HangMan.ToFind)/2 - 1
 	HangMan.Word[n] = HangMan.ToFind[n]
-	fmt.Printf("%c\n", HangMan.Word)
-	// Utilisation de '=' pour réaffecter à HangMan
-	NumberpositionHangman := 0
-	LetterVerify := 0
-	check := 0
-	for {
-		for check < len(HangMan.ToFind) {
-			if HangMan.ToFind[check] == HangMan.Word[LetterVerify] {
-				if LetterVerify == len(HangMan.ToFind)-1 {
-					fmt.Println("Congratulations, you have won!")
-					return
-				}
-				LetterVerify++
-			}
-			check++
-		}
-		check = 0
-		if NumberpositionHangman == 10 {
-			fmt.Println("Game Over")
-			fmt.Printf("%c\n", HangMan.ToFind)
-			break
-		}
-		//fmt.Printf("%c\n", HangMan.Word)
-		found, LetterInput := Imput.Imput(HangMan.ToFind) // Utilisation de _ car 'location' n'est pas utilisé
-		if found == "false" {
-			fmt.Println(HangMan.HangmanPositions[NumberpositionHangman])
-			NumberpositionHangman++
-		}
-		if found == "true" {
-			i := 0
-			for i < len(HangMan.ToFind) {
-				if rune(LetterInput[0]) == HangMan.ToFind[i] {
-					HangMan.Word[i] = HangMan.ToFind[i]
-				}
-				i++
-			}
-			fmt.Printf("%c\n", HangMan.Word)
-		}
+	return HangMan
+}
+
+var HangMan HangManData
+var NumberpositionHangman int
+var CurrentCategory string
+
+func startNewGame(category string) {
+	CurrentCategory = category
+	HangMan = _initGame_(_initStructure_(category))
+	NumberpositionHangman = 0
+}
+
+func game(letter string, result *string, tentative *string, phrasetext *string) {
+	*result = string(HangMan.Word)
+	found := Imput.Imput(HangMan.ToFind, letter)
+
+	if found == "false" {
+		NumberpositionHangman++
+		*tentative = string(NumberpositionHangman + '0')
 	}
+	if found == "true" {
+		for i := 0; i < len(HangMan.ToFind); i++ {
+			if rune(letter[0]) == HangMan.ToFind[i] {
+				HangMan.Word[i] = HangMan.ToFind[i]
+			}
+		}
+		*result = string(HangMan.Word)
+	}
+
+	if found == "Pleas retry with one letter" {
+		*phrasetext = found
+	}
+
+	if NumberpositionHangman == 10 {
+		*result = "Game Over " + string(HangMan.ToFind)
+	}
+	if string(HangMan.Word) == string(HangMan.ToFind) {
+		*result = "Bravo ! Vous avez trouvé le mot : " + string(HangMan.ToFind)
+	}
+}
+
+var tmpl = template.Must(template.ParseFiles("index.html"))
+
+type PageData struct {
+	Letter     string
+	Tentative  string
+	Phrasetext string
+	Result     string
+	Category   string
+}
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	if CurrentCategory == "" {
+		startNewGame("Fruits") // Par défaut, démarre avec "Fruits"
+	}
+
+	category := r.URL.Query().Get("category")
+	if category != "" && category != CurrentCategory {
+		startNewGame(category)
+	}
+
+	data := PageData{
+		Result:   string(HangMan.Word),
+		Category: CurrentCategory,
+	}
+
+	var result string
+	var tentative string
+	var phrasetext string
+
+	letter := r.URL.Query().Get("letter")
+	if letter != "" {
+		game(letter, &result, &tentative, &phrasetext)
+		data.Letter = ""
+		data.Tentative = tentative
+		data.Phrasetext = phrasetext
+		data.Result = result
+		data.Category = ""
+	}
+
+	tmpl.Execute(w, data)
+}
+
+func main() {
+	fs := http.FileServer(http.Dir("css"))
+	http.Handle("/css/", http.StripPrefix("/css/", fs))
+
+	http.HandleFunc("/", handler)
+	http.ListenAndServe(":8080", nil)
 }
