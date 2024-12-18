@@ -93,7 +93,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
 	data := PageData{
 		Result:   string(HangMan.Word),
-		Category: CurrentCategory,
+		Category: CurrentCategory, // Ajout ici
 	}
 
 	var result string

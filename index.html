@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
@@ -16,37 +16,42 @@
       background-color: #a855f7;
     }
   </style>
-  
+
   <body>
     {{if .Result}}
     <div class="container">
+      <!-- Conteneur pour les catégories -->
+      <div class="category-container">
+        <form action="/" method="GET" class="category-form">
+          <label for="category" class="category-label">Choisissez une catégorie :</label>
+          <select id="category" name="category" class="category-select">
+            <option value="Fruits" {{if eq .Category "Fruits"}}selected{{end}}>Fruits</option>
+            <option value="Pays" {{if eq .Category "Pays"}}selected{{end}}>Pays</option>
+            <option value="Animaux" {{if eq .Category "Animaux"}}selected{{end}}>Animaux</option>
+          </select>
+          <button type="submit" class="category-button">Changer</button>
+        </form>
+      </div>
+
+      <!-- Conteneur principal du jeu -->
       <div id="options-container"></div>
       <div id="letter-container" class="letter-container hide"></div>
       <div id="user-input-section">{{.Result}}</div>
-      <p>Nombre de t'entavive : 10/{{.Tentative}}</p>
+      <p>Nombre de tentatives : 10/{{.Tentative}}</p>
       <canvas id="canvas" width="150" height="150"></canvas>
       <form action="/" method="GET">
         <label for="letter">Lettre :</label>
-        <br>
-        <input type="text" id="letter" name="letter" value="{{.Letter}}" required>
-        <br>
+        <br />
+        <input type="text" id="letter" name="letter" value="{{.Letter}}" required />
+        <br />
         <button type="submit">Envoyer</button>
         <p>{{.Phrasetext}}</p>
-    </form>
+      </form>
       <div id="new-game-container" class="new-game-popup hide">
         <div id="result-text"></div>
         <button id="new-game-button">Nouvelle Partie</button>
       </div>
     </div>
-    <form action="/" method="GET">
-      <label for="category">Choisissez une catégorie :</label>
-      <select id="category" name="category">
-        <option value="Fruits" {{if eq .Category "Fruits"}}selected{{end}}>Fruits</option>
-        <option value="Pays" {{if eq .Category "Pays"}}selected{{end}}>Pays</option>
-        <option value="Animaux" {{if eq .Category "Animaux"}}selected{{end}}>Animaux</option>
-      </select>
-      <button type="submit">Commencer</button>
-    </form>
     {{end}}
   </body>
 </html>
