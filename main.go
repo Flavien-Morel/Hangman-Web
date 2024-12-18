@@ -6,6 +6,7 @@ import (
 	"Hangman_Web/word_selector"
 	"html/template"
 	"net/http"
+	"strconv"
 )
 
 type HangManData struct {
@@ -48,8 +49,9 @@ func game(letter string, result *string, tentative *string, phrasetext *string) 
 
 	if found == "false" {
 		NumberpositionHangman++
-		*tentative = string(NumberpositionHangman + '0')
-	}
+		*tentative = strconv.Itoa(NumberpositionHangman)
+	} // Ajout de l'accolade fermante ici
+
 	if found == "true" {
 		for i := 0; i < len(HangMan.ToFind); i++ {
 			if rune(letter[0]) == HangMan.ToFind[i] {
@@ -82,9 +84,11 @@ type PageData struct {
 	Hangman    string
 }
 
+var tentative = "0"
+
 func handler(w http.ResponseWriter, r *http.Request) {
 	if CurrentCategory == "" {
-		startNewGame("Fruits") // Par défaut, démarre avec "Fruits"
+		startNewGame("Fruits")
 	}
 
 	category := r.URL.Query().Get("category")
@@ -93,12 +97,12 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	data := PageData{
-		Result:   string(HangMan.Word),
-		Category: CurrentCategory, // Ajout ici
+		Result:    string(HangMan.Word),
+		Category:  CurrentCategory,
+		Tentative: tentative,
 	}
 
 	var result string
-	var tentative string
 	var phrasetext string
 
 	letter := r.URL.Query().Get("letter")
