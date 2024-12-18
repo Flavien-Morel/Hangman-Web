@@ -131,7 +131,7 @@
       <div id="letter-container" class="letter-container hide"></div>
       <div id="user-input-section">{{.Result}}</div>
       <p>Nombre de tentatives : 10/{{.Tentative}}</p>
-      <canvas id="canvas" width="150" height="150"></canvas>
+      <canvas id="canvas" width="200" height="200"></canvas>
       <form action="/" method="GET">
         <label for="letter">Lettre :</label>
         <br />
@@ -147,6 +147,81 @@
         <button id="new-game-button">Nouvelle Partie</button>
       </div>
     </div>
+    <script>
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      function drawHangman(stage) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height); // Effacer le canevas
+        ctx.strokeStyle = "#333";
+        ctx.lineWidth = 2;
+
+        // Dessiner les étapes en fonction du numéro d'étape
+        if (stage >= 1) {
+          ctx.beginPath(); // Base
+          ctx.moveTo(10, 190);
+          ctx.lineTo(190, 190);
+          ctx.stroke();
+        }
+        if (stage >= 2) {
+          ctx.beginPath(); // Poteau vertical
+          ctx.moveTo(50, 190);
+          ctx.lineTo(50, 10);
+          ctx.stroke();
+        }
+        if (stage >= 3) {
+          ctx.beginPath(); // Poteau horizontal
+          ctx.moveTo(50, 10);
+          ctx.lineTo(130, 10);
+          ctx.stroke();
+        }
+        if (stage >= 4) {
+          ctx.beginPath(); // Petite corde
+          ctx.moveTo(130, 10);
+          ctx.lineTo(130, 30);
+          ctx.stroke();
+        }
+        if (stage >= 5) {
+          ctx.beginPath(); // Tête
+          ctx.arc(130, 50, 20, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        if (stage >= 6) {
+          ctx.beginPath(); // Corps
+          ctx.moveTo(130, 70);
+          ctx.lineTo(130, 120);
+          ctx.stroke();
+        }
+        if (stage >= 7) {
+          ctx.beginPath(); // Bras gauche
+          ctx.moveTo(130, 80);
+          ctx.lineTo(110, 100);
+          ctx.stroke();
+        }
+        if (stage >= 8) {
+          ctx.beginPath(); // Bras droit
+          ctx.moveTo(130, 80);
+          ctx.lineTo(150, 100);
+          ctx.stroke();
+        }
+        if (stage >= 9) {
+          ctx.beginPath(); // Jambe gauche
+          ctx.moveTo(130, 120);
+          ctx.lineTo(110, 150);
+          ctx.stroke();
+        }
+        if (stage >= 10) {
+          ctx.beginPath(); // Jambe droite
+          ctx.moveTo(130, 120);
+          ctx.lineTo(150, 150);
+          ctx.stroke();
+        }
+      }
+
+      // Récupérer le nombre de tentatives depuis le backend
+      const currentStage = parseInt("{{.Tentative}}", 10);
+      drawHangman(currentStage);
+    </script>
     {{end}}
   </body>
 </html>

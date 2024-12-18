@@ -79,6 +79,7 @@ type PageData struct {
 	Phrasetext string
 	Result     string
 	Category   string
+	Hangman    string
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
